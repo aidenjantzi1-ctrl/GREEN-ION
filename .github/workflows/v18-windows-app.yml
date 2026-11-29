@@ -1,7 +1,7 @@
 name: V18 Windows desktop application (no release)
 on:
   push:
-    branches: [worker/v18-windows-app]
+    branches: [worker/v18-windows-app, worker/v18-integration]
   workflow_dispatch:
 permissions:
   contents: read

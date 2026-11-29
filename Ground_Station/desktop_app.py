@@ -122,10 +122,11 @@ def configure_resources():
     os.environ["GREEN_ION_DATA_DIR"]=str(data);gs.DATA_ROOT=data;gs.FLIGHT_DIR=data/"flights";gs.LOG_DIR=data/"logs";gs.RUNTIME["mode"]="v18-desktop-wifi+browser-serial";gs.RUNTIME["receiver_auto_discovery"]=False;gs.RUNTIME["receiver_port"]=None
 def create_server(port):
     from http.server import ThreadingHTTPServer
+    # IndexedDB and service-worker data are origin-specific. Never silently
+    # move the user to a different storage origin when the normal port is busy.
     try:return ThreadingHTTPServer(("127.0.0.1",port),DesktopHandler)
-    except OSError:
-        if port==0:raise
-        return ThreadingHTTPServer(("127.0.0.1",0),DesktopHandler)
+    except OSError as exc:
+        raise RuntimeError(f"Local GREEN ION port {port} is unavailable. Close the other ground-station instance or conflicting application and retry. Your stored flight data has not been moved.") from exc
 def heartbeat_watch(server,stop):
     while not stop.wait(10):
         if HEARTBEAT["seen"] and time.monotonic()-HEARTBEAT["at"]>HEARTBEAT_TIMEOUT_S:server.shutdown();return

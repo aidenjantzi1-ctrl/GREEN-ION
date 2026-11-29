@@ -5,7 +5,7 @@ Source: `worker/v18-windows-app`. Target: `worker/v18-integration`.
 This branch already incorporates integration commit `88e6d646bc517f502211d9637d47e196de9d6d34` and its latest V18 contract/smoke gates. Merge only after the final **V18 Windows desktop application (no release)** run is green.
 
 Windows-specific source:
-- `Ground_Station/desktop_app.py`: packaged launcher, dynamic localhost port, duplicate guard, Edge/Chrome app mode, updater endpoints, safety gate.
+- `Ground_Station/desktop_app.py`: packaged launcher, stable localhost storage origin and clear port-conflict error, duplicate guard, Edge/Chrome app mode, updater endpoints, safety gate.
 - `Ground_Station/update_manager.py`: GitHub Releases-only check/download/verification/update/rollback.
 - `Ground_Station/desktop_version.json`: desktop build metadata.
 - `packaging/GREEN_ION.iss`: per-user installer.

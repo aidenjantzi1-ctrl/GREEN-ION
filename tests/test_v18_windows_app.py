@@ -88,6 +88,11 @@ class T(unittest.TestCase):
  def test_safety(self):
   self.assertFalse(desktop_app.evaluate_safety(None,None)[0]);link={"controls_verified":True};s={"recording":False,"armed":False,"flight_prep_active":False}
   self.assertTrue(desktop_app.evaluate_safety(s,link)[0]);self.assertFalse(desktop_app.evaluate_safety(s,link,"data-import")[0]);self.assertFalse(desktop_app.evaluate_safety({**s,"recording":True},link)[0])
+ def test_port_conflict_does_not_change_browser_storage_origin(self):
+  with mock.patch("http.server.ThreadingHTTPServer",side_effect=OSError("port occupied")) as bind:
+   with self.assertRaisesRegex(RuntimeError,"stored flight data has not been moved"):
+    desktop_app.create_server(8765)
+   bind.assert_called_once_with(("127.0.0.1",8765),desktop_app.DesktopHandler)
  def test_contracts(self):
   h=(ROOT/"web/v18-offline.html").read_text();tabs="\n".join(x for x in h.splitlines() if 'data-tab="' in x);self.assertEqual(tabs.count('data-tab="'),4);self.assertIn("Software updates",h)
   j=(ROOT/"web/v18_offline_app.mjs").read_text();self.assertIn('markDesktopOperation("data-import",true)',j);self.assertIn("/api/app/update/install",j)

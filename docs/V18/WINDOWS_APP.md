@@ -12,7 +12,7 @@ The installer targets Windows 10/11 x64 under `%LOCALAPPDATA%\Programs\GREEN ION
 
 ## Architecture and hardware compatibility
 
-PyInstaller bundles the existing local bridge and V18 web assets. The local server prefers `127.0.0.1:8765` and falls back to another loopback port if occupied. A Windows named mutex prevents duplicate app instances. The packaged Python process never claims the Uno COM port; Recovery continues to use browser Web Serial at 115200 baud. Feather Wi-Fi continues through the existing loopback bridge.
+PyInstaller bundles the existing local bridge and V18 web assets. The normal local server uses the fixed origin `http://127.0.0.1:8765` to preserve access to browser-stored flight history and settings. If that port is occupied, close the conflicting ground station or application and retry; it does not silently move to a new origin. A Windows named mutex prevents duplicate app instances. The packaged Python process never claims the Uno COM port; Recovery continues to use browser Web Serial at 115200 baud. Feather Wi-Fi continues through the existing loopback bridge.
 
 Embedded WebView2 was not selected because equivalent Web Serial behavior cannot be assumed. Hardware connectivity takes priority over hiding the browser renderer.
 
@@ -32,6 +32,6 @@ The development workflow runs the newest V18 Python/Node gates, builds the offli
 
 Updater tests cover available/no-update/offline responses, development-to-stable promotion, interrupted download cleanup, checksum mismatch, manifest mismatch, safe-state deferral, verified download staging, rollback hash validation, and the installer failure-recovery helper path.
 
-The approved-release workflow is manual only: it requires the exact authorization phrase, an existing published non-prerelease V18 release/tag, reruns V18 gates, builds from that tag, and only then attaches assets. This branch does not publish a release.
+The approved-release workflow is manual only: it requires the exact authorization phrase, an existing published non-prerelease V18 release/tag, reruns V18 gates, builds from that tag, records the actual checked-out commit in the manifest, and only then attaches assets without overwriting existing release files. This branch does not publish a release.
 
 Automated CI does **not** prove actual Edge/Chrome permission prompts, physical Uno Web Serial traffic, real Feather Wi-Fi, antivirus/SmartScreen reputation, Authenticode trust without a signing certificate, RF/GPS, SD hardware, battery endurance, or flight readiness. Those remain interactive/physical tests.
