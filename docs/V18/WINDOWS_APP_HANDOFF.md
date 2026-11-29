@@ -11,7 +11,7 @@ Windows-specific source:
 - `packaging/GREEN_ION.iss`: per-user installer.
 - `tools/make_windows_icon.py`, `tools/package_v18_windows.py`: icon, hashes, manifest.
 - `.github/workflows/v18-windows-app.yml`: development artifact build.
-- `.github/workflows/v18-windows-release.yml`: explicitly authorized existing-release asset attachment.
+- `docs/V18/v18-windows-release.yml.template`: inactive existing-release asset attachment workflow; must be reviewed and explicitly activated after release approval.
 - `tests/test_v18_windows_app.py`, `docs/V18/WINDOWS_APP*.md`.
 
 Browser changes are limited to the Settings update card, desktop heartbeat/critical-operation markers, cache version bump, and matching regression expectation. Exactly four top tabs remain **Flight | Recovery | Data | Settings**.
